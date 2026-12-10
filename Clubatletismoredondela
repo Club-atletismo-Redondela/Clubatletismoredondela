@@ -167,7 +167,7 @@
               <div class="space-y-2 sm:space-y-3">
                 <h4 class="text-base sm:text-lg font-bold text-white">Control de Marcas C.A.R.</h4>
                 <p class="text-xs sm:text-sm text-slate-300">
-                  Realizarase un control de marcas oficial na pista cuberta de Ourense para todos os que queiran anotarse[cite: 5].
+                  Realizarase un control de marcas oficial na pista cuberta de Ourense para todos os que queiran anotarse.
                 </p>
               </div>
 
@@ -467,7 +467,7 @@
               </h3>
 
               <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Nesta proba realizarase un control de marcas oficial para todos os atletas que queiran anotarse na pista cuberta de Ourense[cite: 5]. Unha oportunidade ideal para establecer marcas da tempada e competir noutra das mellores instalacións de Galicia.
+                Nesta proba realizarase un control de marcas oficial para todos os atletas que queiran anotarse na pista cuberta de Ourense. Unha oportunidade ideal para establecer marcas da tempada e competir noutra das mellores instalacións de Galicia.
               </p>
 
               <div class="grid grid-cols-2 gap-4 pt-2">
@@ -554,7 +554,7 @@
           <span class="text-pink-400 font-bold text-xs sm:text-sm tracking-widest uppercase">Noso Equipo</span>
           <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-white uppercase mt-1">Atletas do Club</h2>
           <div class="w-16 h-1 bg-pink-500 mx-auto mt-3 rounded-full"></div>
-          <p class="text-xs sm:text-sm text-slate-400 mt-3">Relación oficial de deportistas federados e en idade escolar do C.A.R.[cite: 15]</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-3">Relación oficial de deportistas federados e en idade escolar do C.A.R.</p>
         </div>
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -577,13 +577,12 @@
           <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
               <h3 class="text-lg font-black text-pink-400">Sub 10</h3>
-              <span class="text-xs bg-slate-800 px-2.5 py-1 rounded-full text-slate-300 font-bold">9 Atletas</span>
+              <span class="text-xs bg-slate-800 px-2.5 py-1 rounded-full text-slate-300 font-bold">8 Atletas</span>
             </div>
             <ul class="space-y-2 text-xs text-slate-300">
               <li class="flex justify-between bg-slate-800/40 px-3 py-2 rounded-lg"><span>Éric Almofrey Rodríguez</span></li>
               <li class="flex justify-between bg-slate-800/40 px-3 py-2 rounded-lg"><span>Carme Blanco Reguera</span></li>
               <li class="flex justify-between bg-slate-800/40 px-3 py-2 rounded-lg"><span>Luca Gozález Couñago</span></li>
-              <li class="flex justify-between bg-slate-800/40 px-3 py-2 rounded-lg"><span>Mia Otero Bouzó</span></li>
               <li class="flex justify-between bg-slate-800/40 px-3 py-2 rounded-lg"><span>Manuel Rivas Gomez</span></li>
               <li class="flex justify-between bg-slate-800/40 px-3 py-2 rounded-lg"><span>Gael Sacristan Manuel</span></li>
               <li class="flex justify-between bg-slate-800/40 px-3 py-2 rounded-lg"><span>Xandre Santos Fernández</span></li>
@@ -596,18 +595,15 @@
           <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
               <h3 class="text-lg font-black text-pink-400">Sub 12</h3>
-              <span class="text-xs bg-slate-800 px-2.5 py-1 rounded-full text-slate-300 font-bold">12 Atletas</span>
+              <span class="text-xs bg-slate-800 px-2.5 py-1 rounded-full text-slate-300 font-bold">9 Atletas</span>
             </div>
             <ul class="space-y-2 text-xs text-slate-300">
-              <li class="bg-slate-800/40 px-3 py-2 rounded-lg">Carmen Manuela Alonso Domínguez</li>
               <li class="bg-slate-800/40 px-3 py-2 rounded-lg">Brais Amoedo Gonzalez</li>
               <li class="bg-slate-800/40 px-3 py-2 rounded-lg">Julia Arias Pérez</li>
               <li class="bg-slate-800/40 px-3 py-2 rounded-lg">Martin Iglesias Iglesias</li>
-              <li class="bg-slate-800/40 px-3 py-2 rounded-lg">Noelia Lobo Lourido</li>
               <li class="bg-slate-800/40 px-3 py-2 rounded-lg">Fran Méndez García</li>
               <li class="bg-slate-800/40 px-3 py-2 rounded-lg">Xoel Méndez García</li>
               <li class="bg-slate-800/40 px-3 py-2 rounded-lg">Sabela Muiños Orge</li>
-              <li class="bg-slate-800/40 px-3 py-2 rounded-lg">Hugo Pereira Cao</li>
               <li class="bg-slate-800/40 px-3 py-2 rounded-lg">Jose Maria Pineda Rodríguez</li>
               <li class="bg-slate-800/40 px-3 py-2 rounded-lg">Matias Soler Vilas</li>
               <li class="bg-slate-800/40 px-3 py-2 rounded-lg">Irene Urdiales Ballesteros</li>
@@ -701,12 +697,12 @@
             <span class="px-3 py-1 bg-pink-500/20 text-pink-400 text-xs font-bold rounded-full border border-pink-500/30">Evento / Formación</span>
             <h3 class="text-xl sm:text-2xl font-bold text-white">Charla-taller de Psicología Deportiva</h3>
             <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-              Un pequeno recordatorio para que non os obláides de anotar na agenda nosa cita do próximo <strong>venres 6 de novembro</strong>[cite: 5].
+              Un pequeno recordatorio para que non os obláides de anotar na agenda nosa cita do próximo <strong>venres 6 de novembro</strong>.
             </p>
             <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-xs text-slate-300 space-y-1.5 font-medium">
-              <p>🧠 <strong>Charla-taller de Psicología Deportiva</strong> con María González Alonso (Psicóloga do deporte e exatleta)[cite: 5].</p>
-              <p>🕗 <strong>Hora:</strong> 20:00 h[cite: 5]</p>
-              <p>📍 <strong>Lugar:</strong> Auditorio Multiusos da Xunqueira[cite: 5]</p>
+              <p>🧠 <strong>Charla-taller de Psicología Deportiva</strong> con María González Alonso (Psicóloga do deporte e exatleta).</p>
+              <p>🕗 <strong>Hora:</strong> 20:00 h</p>
+              <p>📍 <strong>Lugar:</strong> Auditorio Multiusos da Xunqueira</p>
             </div>
           </div>
         </div>
