@@ -34,6 +34,41 @@
 
     .tab-content { display: none; }
     .tab-content.active { display: block !important; }
+
+    /* Animación pista de atletismo cargando — Temporada 2026 */
+    @keyframes drawLane {
+      0% {
+        stroke-dashoffset: 1200;
+        opacity: 0.25;
+      }
+      55% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+    .track-lane {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: drawLane 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .lane-1 { animation-delay: 0s; }
+    .lane-2 { animation-delay: 0.16s; }
+    .lane-3 { animation-delay: 0.32s; }
+    .lane-4 { animation-delay: 0.48s; }
+    .lane-5 { animation-delay: 0.64s; }
+    .lane-6 { animation-delay: 0.8s; }
+
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .season-pulse {
+      animation: pulseBadge 2.4s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="bg-slate-900 text-slate-100 font-sans antialiased custom-scrollbar min-h-screen flex flex-col justify-between">
@@ -168,7 +203,7 @@
               <div class="space-y-2 sm:space-y-3">
                 <h4 class="text-base sm:text-lg font-bold text-white">Control Pista Cuberta S.G Pontevedra</h4>
                 <p class="text-xs sm:text-sm text-slate-300">
-                  Mércores 23 de decembro no Módulo do IFEVI (Vigo). Punto de encontro na Pista; recoméndase acudir 60 minutos antes[cite: 9].
+                  Mércores 23 de decembro no Módulo do IFEVI (Vigo). Punto de encontro na Pista; recoméndase acudir 60 minutos antes.
                 </p>
               </div>
 
@@ -189,13 +224,165 @@
 
     <!-- SECCIÓN HISTORIA -->
     <section id="historia" class="tab-content py-16 sm:py-20 bg-slate-900">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+        <div class="text-center max-w-3xl mx-auto">
           <span class="text-pink-400 font-bold text-xs sm:text-sm tracking-widest uppercase">A Orixe do C.A.R.</span>
-          <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-white uppercase mt-1">Historia e Socios Fundadores</h2>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-white uppercase mt-1">Historia, Memorias e Socios Fundadores</h2>
           <div class="w-16 h-1 bg-pink-500 mx-auto mt-3 rounded-full"></div>
         </div>
 
+        <!-- BLOQUE 2026: ANIMACIÓN PISTA DE ATLETISMO CARGANDO -->
+        <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 border-2 border-pink-500/50 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+          <div class="grid lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7">
+              <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
+                <svg viewBox="0 0 640 240" class="w-full h-auto rounded-xl bg-slate-900/90" role="img" aria-label="Animación de pista de atletismo cargando Temporada 2026">
+                  <defs>
+                    <linearGradient id="trackGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#ec4899" />
+                      <stop offset="50%" stop-color="#f43f5e" />
+                      <stop offset="100%" stop-color="#fb7185" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Calles de la pista dibujándose progresivamente -->
+                  <rect x="24" y="20" width="592" height="200" rx="100" fill="none" stroke="#1e293b" stroke-width="6" />
+                  <rect x="34" y="32" width="572" height="176" rx="88" fill="none" stroke="url(#trackGlow)" stroke-width="4" class="track-lane lane-1" />
+                  <rect x="48" y="46" width="544" height="148" rx="74" fill="none" stroke="#f472b6" stroke-width="3.5" class="track-lane lane-2" />
+                  <rect x="62" y="60" width="516" height="120" rx="60" fill="none" stroke="#fb7185" stroke-width="3.5" class="track-lane lane-3" />
+                  <rect x="76" y="74" width="488" height="92" rx="46" fill="none" stroke="#ec4899" stroke-width="3.5" class="track-lane lane-4" />
+                  <rect x="90" y="88" width="460" height="64" rx="32" fill="none" stroke="#f9a8d4" stroke-width="3" class="track-lane lane-5" />
+                  <rect x="104" y="102" width="432" height="36" rx="18" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.65" class="track-lane lane-6" />
+
+                  <!-- Líneas de salida/meta -->
+                  <line x1="320" y1="20" x2="320" y2="118" stroke="#ffffff" stroke-width="3" stroke-dasharray="6 4" opacity="0.7" />
+                  <text x="320" y="152" text-anchor="middle" fill="#f472b6" font-size="12" font-weight="800" letter-spacing="4">CARGANDO PISTA</text>
+                  <text x="320" y="176" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900" letter-spacing="3">TEMPORADA 2026</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-500/20 border border-pink-500/40 text-pink-300 text-xs font-black uppercase tracking-widest season-pulse">
+                <span class="w-2 h-2 rounded-full bg-pink-400 animate-ping"></span>
+                Temporada 2026
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-black text-white uppercase">2026 • En marcha</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Trazando novas marcas e récords para a historia da Asociación Deportiva C.A.R., con citas de pista cuberta e trofeos de Nadal para pechar o ano.
+              </p>
+              <div class="flex flex-wrap gap-2 text-[11px] font-bold text-pink-300">
+                <span class="bg-slate-800/90 border border-slate-700 px-3 py-1 rounded-full">6 Calles en construcción</span>
+                <span class="bg-slate-800/90 border border-slate-700 px-3 py-1 rounded-full">#FamiliaCAR</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MEMORIAS DEPORTIVAS: 2025, 2024 Y 2023 -->
+        <div class="space-y-6">
+          <div class="text-center max-w-2xl mx-auto">
+            <span class="text-pink-400 font-bold text-xs sm:text-sm tracking-widest uppercase">Arquivo Oficial (PDF)</span>
+            <h3 class="text-2xl sm:text-3xl font-black text-white uppercase mt-1">Memorias Deportivas 2023 – 2025</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Resumo de probas disputadas, medalleiro galego e participaciones en Campionatos de España.</p>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-6">
+            <!-- MEMORIA 2025 -->
+            <div class="bg-slate-800/80 border border-pink-500/40 rounded-3xl p-6 space-y-5 shadow-xl">
+              <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+                <div>
+                  <span class="text-[10px] font-black uppercase tracking-widest text-pink-400">Memorial Temporada</span>
+                  <h4 class="text-2xl font-black text-white">2025</h4>
+                </div>
+                <span class="px-3 py-1 bg-pink-500/20 text-pink-300 text-xs font-bold rounded-full">46 Probas</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-700/60">
+                  <div class="font-black text-amber-300 text-base">2</div>
+                  <div class="text-slate-400 text-[10px] uppercase">Ouros</div>
+                </div>
+                <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-700/60">
+                  <div class="font-black text-slate-200 text-base">7</div>
+                  <div class="text-slate-400 text-[10px] uppercase">Pratas</div>
+                </div>
+                <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-700/60">
+                  <div class="font-black text-orange-300 text-base">3</div>
+                  <div class="text-slate-400 text-[10px] uppercase">Bronces</div>
+                </div>
+              </div>
+              <ul class="space-y-2 text-xs text-slate-300">
+                <li><strong>Desglose:</strong> 29 Aire Libre, 13 Pista Cuberta, 3 Campo a Través e 1 Popular.</li>
+                <li><strong>Autonómicos:</strong> 34 atletas en Pista Cuberta (24 rexistrados na táboa de pista), 9 en Cros e 8 no Campionato de Clubs Sub-12.</li>
+                <li><strong>Nacional:</strong> Gael Couñago Romasanta (Sub-18 Altura) en Valencia (P.C.) e Castelló (A.L.).</li>
+                <li><strong>Destacados:</strong> Medallas para Gael Couñago, Guilherme Vicente Vaz, Nerea Lago Pires, Manuel Ulla Rega e Andrés Corugeira.</li>
+              </ul>
+            </div>
+
+            <!-- MEMORIA 2024 -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-3xl p-6 space-y-5 shadow-xl">
+              <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+                <div>
+                  <span class="text-[10px] font-black uppercase tracking-widest text-pink-400">Memorial Temporada</span>
+                  <h4 class="text-2xl font-black text-white">2024</h4>
+                </div>
+                <span class="px-3 py-1 bg-slate-700 text-pink-300 text-xs font-bold rounded-full">53 Probas</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-700/60">
+                  <div class="font-black text-amber-300 text-base">3</div>
+                  <div class="text-slate-400 text-[10px] uppercase">Ouros</div>
+                </div>
+                <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-700/60">
+                  <div class="font-black text-slate-200 text-base">16</div>
+                  <div class="text-slate-400 text-[10px] uppercase">Pratas</div>
+                </div>
+                <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-700/60">
+                  <div class="font-black text-orange-300 text-base">4</div>
+                  <div class="text-slate-400 text-[10px] uppercase">Bronces</div>
+                </div>
+              </div>
+              <ul class="space-y-2 text-xs text-slate-300">
+                <li><strong>Desglose:</strong> 30 Aire Libre, 16 Pista Cuberta, 5 Campo a Través e 2 Populares.</li>
+                <li><strong>Autonómicos:</strong> 31 atletas en Pista Cuberta, 23 en Aire Libre e 3 en Campo a Través.</li>
+                <li><strong>Nacional:</strong> Gael Couñago Romasanta (Sub-18 Altura) en Sabadell (P.C.) e Málaga (A.L.).</li>
+                <li><strong>Destacados:</strong> Metais para Gael Couñago, Nerea Lago Pires, Ana Romasanta, Guilherme Vicente Vaz, Iván Lago, Carmela Santos, Sabela Muiños, Antón Amoedo, Andrés Fervenza e Raquel Sueiro.</li>
+              </ul>
+            </div>
+
+            <!-- MEMORIA 2023 -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-3xl p-6 space-y-5 shadow-xl">
+              <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+                <div>
+                  <span class="text-[10px] font-black uppercase tracking-widest text-pink-400">Memorial Temporada</span>
+                  <h4 class="text-2xl font-black text-white">2023</h4>
+                </div>
+                <span class="px-3 py-1 bg-slate-700 text-pink-300 text-xs font-bold rounded-full">54 Probas</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-700/60">
+                  <div class="font-black text-amber-300 text-base">5</div>
+                  <div class="text-slate-400 text-[10px] uppercase">Ouros</div>
+                </div>
+                <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-700/60">
+                  <div class="font-black text-slate-200 text-base">3</div>
+                  <div class="text-slate-400 text-[10px] uppercase">Pratas</div>
+                </div>
+                <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-700/60">
+                  <div class="font-black text-orange-300 text-base">6</div>
+                  <div class="text-slate-400 text-[10px] uppercase">Bronces</div>
+                </div>
+              </div>
+              <ul class="space-y-2 text-xs text-slate-300">
+                <li><strong>Desglose:</strong> 36 Aire Libre, 9 Pista Cuberta, 7 Campo a Través e 2 Populares.</li>
+                <li><strong>Autonómicos:</strong> 20 atletas en Aire Libre, 18 en Pista Cuberta e 17 en Campo a Través.</li>
+                <li><strong>Nacional:</strong> Gael Couñago Romasanta (Sub-16 Altura) en Ourense (P.C.) e La Nucía (A.L.).</li>
+                <li><strong>Destacados:</strong> Ouros para Adrián Sacristán e Gael Couñago; medallas para Guilherme Vicente Vaz, Iván Lago, Nerea Lago e Sabela Muiños.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- SOCIOS FUNDADORES -->
         <div class="bg-slate-800/60 p-6 sm:p-8 rounded-3xl border border-slate-700/60 space-y-6 sm:space-y-8">
           <div class="max-w-4xl mx-auto text-center space-y-4">
             <p class="text-slate-200 text-sm sm:text-base md:text-lg leading-relaxed italic">
@@ -468,7 +655,7 @@
                 VII Control Pista Cuberta S.G Pontevedra
               </h3>
               <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                Asociación Deportiva Club Atletismo de Redondela (C.A.R.). Competición en pista cuberta no <strong>Módulo do IFEVI (Vigo)</strong> con participación de atletas das categorías Sub 12 e Sub 14[cite: 9].
+                Asociación Deportiva Club Atletismo de Redondela (C.A.R.). Competición en pista cuberta no <strong>Módulo do IFEVI (Vigo)</strong> con participación de atletas das categorías Sub 12 e Sub 14.
               </p>
             </div>
 
@@ -480,11 +667,11 @@
               </p>
               <p class="text-slate-300 flex items-start gap-2">
                 <i data-lucide="users" class="w-4 h-4 text-pink-400 shrink-0 mt-0.5"></i>
-                <span>Punto de encontro: <strong>na Pista</strong> (acudir polo menos <strong>60 min antes</strong>)[cite: 9].</span>
+                <span>Punto de encontro: <strong>na Pista</strong> (acudir polo menos <strong>60 min antes</strong>).</span>
               </p>
               <p class="text-slate-400 flex items-start gap-2">
                 <i data-lucide="message-circle" class="w-4 h-4 text-pink-400 shrink-0 mt-0.5"></i>
-                <span>Consultas: <strong>grupo de WhatsApp do equipo</strong>[cite: 9].</span>
+                <span>Consultas: <strong>grupo de WhatsApp do equipo</strong>.</span>
               </p>
             </div>
           </div>
@@ -699,19 +886,19 @@
         
         <!-- RÉCORD DE GALICIA SUB-20 — GAEL COUÑAGO ROMASANTA -->
         <div class="bg-slate-950 border border-pink-500/40 rounded-3xl p-6 sm:p-8 shadow-2xl grid md:grid-cols-12 gap-8 items-center max-w-5xl mx-auto">
-          <div class="md:col-span-5 rounded-2xl overflow-hidden border border-pink-500/30 shadow-lg cursor-pointer group" onclick="zoomImage('IMG_7033.webp', 'Récord de Galicia Sub-20 - Gael Couñago Romasanta (2,06 m)')">
-            <img src="IMG_7033.webp" alt="Récord de Galicia Sub-20 - Gael Couñago Romasanta" class="w-full h-auto object-cover group-hover:scale-102 transition-transform">
+          <div class="md:col-span-5 rounded-2xl overflow-hidden border border-pink-500/30 shadow-lg cursor-pointer group" onclick="zoomImage('IMG_7033.jpg', 'Récord de Galicia Sub-20 - Gael Couñago Romasanta (2,06 m)')">
+            <img src="IMG_7033.jpg" alt="Récord de Galicia Sub-20 - Gael Couñago Romasanta" class="w-full h-auto object-cover group-hover:scale-102 transition-transform">
           </div>
           <div class="md:col-span-7 space-y-4">
             <span class="px-3 py-1 bg-pink-500/20 text-pink-400 text-xs font-bold rounded-full border border-pink-500/30 uppercase tracking-wider">Récord Autonómico</span>
             <h3 class="text-xl sm:text-2xl md:text-3xl font-black text-white uppercase">Récord de Galicia Sub-20: Gael Couñago Romasanta</h3>
             <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-              Histórico rexistro en pista cuberta en <strong>Ourense (19 de decembro de 2026)</strong> na proba de <strong>Altura (2,06 m)</strong>, pendente de ratificación oficial pola Federación Galega de Atletismo[cite: 10].
+              Histórico rexistro en pista cuberta en <strong>Ourense (19 de decembro de 2026)</strong> na proba de <strong>Altura (2,06 m)</strong>, pendente de ratificación oficial pola Federación Galega de Atletismo.
             </p>
             <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-xs text-slate-300 space-y-1.5 font-medium">
-              <p>🏅 <strong>Atleta:</strong> Gael Couñago Romasanta (Asociación Deportiva CAR)[cite: 10].</p>
-              <p>📏 <strong>Marca:</strong> 2,06 m • Pista Cuberta • Altura[cite: 10].</p>
-              <p>📍 <strong>Lugar e data:</strong> Ourense • 19 de decembro de 2026[cite: 10].</p>
+              <p>🏅 <strong>Atleta:</strong> Gael Couñago Romasanta (Asociación Deportiva CAR).</p>
+              <p>📏 <strong>Marca:</strong> 2,06 m • Pista Cuberta • Altura.</p>
+              <p>📍 <strong>Lugar e data:</strong> Ourense • 19 de decembro de 2026.</p>
             </div>
           </div>
         </div>
@@ -735,7 +922,7 @@
                 <p class="text-xs sm:text-sm text-slate-300">Categoría Sub-12 en diante • Cota: 4 € por atleta.</p>
               </div>
               <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                <span>📍 Módulo do IFEVI (Vigo)[cite: 9]</span>
+                <span>📍 Módulo do IFEVI (Vigo)</span>
                 <button onclick="showTab('carreras')" class="text-pink-400 hover:text-pink-300 font-bold">Ver comunicado →</button>
               </div>
             </div>
