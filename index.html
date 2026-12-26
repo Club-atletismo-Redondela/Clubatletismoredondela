@@ -37,18 +37,9 @@
 
     /* Animación pista de atletismo cargando — Temporada 2026 */
     @keyframes drawLane {
-      0% {
-        stroke-dashoffset: 1200;
-        opacity: 0.25;
-      }
-      55% {
-        stroke-dashoffset: 0;
-        opacity: 1;
-      }
-      100% {
-        stroke-dashoffset: 0;
-        opacity: 1;
-      }
+      0% { stroke-dashoffset: 1200; opacity: 0.25; }
+      55% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
     }
     .track-lane {
       stroke-dasharray: 1200;
@@ -66,9 +57,7 @@
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.03); }
     }
-    .season-pulse {
-      animation: pulseBadge 2.4s ease-in-out infinite;
-    }
+    .season-pulse { animation: pulseBadge 2.4s ease-in-out infinite; }
   </style>
 </head>
 <body class="bg-slate-900 text-slate-100 font-sans antialiased custom-scrollbar min-h-screen flex flex-col justify-between">
@@ -275,310 +264,107 @@
           </div>
         </div>
 
-        <!-- MEMORIAS DEPORTIVAS COMPLETAS: 2025, 2024 Y 2023 -->
-        <div class="space-y-8">
-          <div class="text-center max-w-2xl mx-auto">
-            <span class="text-pink-400 font-bold text-xs sm:text-sm tracking-widest uppercase">Arquivo Oficial (PDF)</span>
-            <h3 class="text-2xl sm:text-3xl font-black text-white uppercase mt-1">Memorias Deportivas 2023 – 2025</h3>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">Todas as competicións disputadas, medalleiro galego e participantes en Campionatos de España.</p>
+        <!-- MEMORIAS DEPORTIVAS INTERACTIVAS (2025 / 2024 / 2023) -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-8">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-800 pb-6">
+            <div>
+              <span class="text-pink-400 font-bold text-xs uppercase tracking-widest">Explorador Interactivo</span>
+              <h3 class="text-2xl sm:text-3xl font-black text-white uppercase mt-1">Memorias Deportivas</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Elixe tempada e toca en <strong>Oros</strong>, <strong>Pratas</strong> ou <strong>Bronces</strong> para ver cada medalla.</p>
+            </div>
+            <div class="inline-flex bg-slate-900 p-1.5 rounded-2xl border border-slate-800 self-start">
+              <button onclick="selectSeason(2025)" data-season="2025" class="season-btn px-4 py-2 rounded-xl text-xs font-black uppercase bg-pink-600 text-white transition-all">2025</button>
+              <button onclick="selectSeason(2024)" data-season="2024" class="season-btn px-4 py-2 rounded-xl text-xs font-black uppercase text-slate-300 hover:text-white transition-all">2024</button>
+              <button onclick="selectSeason(2023)" data-season="2023" class="season-btn px-4 py-2 rounded-xl text-xs font-black uppercase text-slate-300 hover:text-white transition-all">2023</button>
+            </div>
           </div>
 
-          <!-- MEMORIA 2025 -->
-          <div class="bg-slate-800/80 border border-pink-500/40 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-700 pb-4">
-              <div>
-                <span class="text-[10px] font-black uppercase tracking-widest text-pink-400">Memorial Temporada</span>
-                <h4 class="text-2xl sm:text-3xl font-black text-white">2025 • 46 Probas</h4>
+          <!-- TARJETAS DE MEDALLAS CLICABLES -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <button onclick="selectMedal('all')" data-medal="all" class="medal-btn bg-slate-900 border-2 border-pink-500 rounded-2xl p-4 text-left transition-all hover:scale-[1.02]">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-black uppercase tracking-wider text-pink-400">Todas</span>
+                <i data-lucide="layers" class="w-4 h-4 text-pink-400"></i>
               </div>
-              <div class="grid grid-cols-3 gap-2 text-center text-xs">
-                <div class="bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-700/60"><span class="font-black text-amber-300 text-sm">2</span> <span class="text-slate-400">Ouros</span></div>
-                <div class="bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-700/60"><span class="font-black text-slate-200 text-sm">7</span> <span class="text-slate-400">Pratas</span></div>
-                <div class="bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-700/60"><span class="font-black text-orange-300 text-sm">3</span> <span class="text-slate-400">Bronces</span></div>
-              </div>
-            </div>
+              <div id="medal-count-all" class="text-3xl font-black text-white mt-2">0</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Ver medalleiro completo</div>
+            </button>
 
-            <div class="grid lg:grid-cols-3 gap-4 text-xs">
-              <div class="bg-slate-900/80 rounded-2xl border border-slate-700/70 p-4 space-y-2">
-                <h5 class="font-black text-pink-400 uppercase">Campo a Través (3)</h5>
-                <ul class="space-y-1 text-slate-300">
-                  <li>11/01/25 • CTo de Galicia Cros Xogade (Poio) — 1</li>
-                  <li>19/01/25 • CTO Galicia Cros sub 10,12,14 (Pobra Caramiñal) — 9</li>
-                  <li>23/11/25 • Belarmino Alonso (Vigo) — 17</li>
-                </ul>
+            <button onclick="selectMedal('oro')" data-medal="oro" class="medal-btn bg-gradient-to-br from-amber-500/20 to-slate-900 border-2 border-amber-500/30 rounded-2xl p-4 text-left transition-all hover:scale-[1.02]">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-black uppercase tracking-wider text-amber-300">🥇 Oros</span>
+                <span class="text-xs bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-full font-bold">Filtrar</span>
               </div>
-              <div class="bg-slate-900/80 rounded-2xl border border-slate-700/70 p-4 space-y-2">
-                <h5 class="font-black text-pink-400 uppercase">Pista Cuberta (13)</h5>
-                <ul class="space-y-1 text-slate-300 max-h-56 overflow-y-auto custom-scrollbar pr-1">
-                  <li>17/01/25 • Control AVA Pista curta (Vigo) — 9</li>
-                  <li>26/01/25 • CTO de Galicia sub 23 pista curta (Ourense) — 3</li>
-                  <li>01/02/25 • CTO de Galicia Master pista curta (Ourense) — 1</li>
-                  <li>02/02/25 • CTO de Galicia Absoluto (Ourense) — 3</li>
-                  <li>15/02/25 • CTO de Galicia Sub 18 (Ourense) — 3</li>
-                  <li>16/02/25 • CTO de Galicia sub 20 (Ourense) — 1</li>
-                  <li>22/02/25 • CTO de Galicia sub 16 (Ourense) — 2</li>
-                  <li>08/03/25 • CTO de Galicia sub 10, sub 12 (Ourense)</li>
-                  <li>09/03/25 • CTO de Galicia Sub 14 (Ourense)</li>
-                  <li>05/12/25 • Control AVA en pista cuberta (Vigo) — 16</li>
-                  <li>19/12/25 • III Control AVA en pista cuberta (Vigo) — 1</li>
-                  <li>28/12/25 • Control Federación Galega (Ourense) — 4</li>
-                  <li>01/03/25 • CTO de España Sub 18 (Valencia) — 1</li>
-                </ul>
-              </div>
-              <div class="bg-slate-900/80 rounded-2xl border border-slate-700/70 p-4 space-y-2">
-                <h5 class="font-black text-pink-400 uppercase">Populares (1) e España A.L. (1)</h5>
-                <ul class="space-y-1 text-slate-300">
-                  <li>27/09/25 • XXVI Milla San Miguel de Marin (Marin) — 15</li>
-                  <li>06/07/25 • CTO de España Sub 18 (Castello) — 1</li>
-                </ul>
-              </div>
-            </div>
+              <div id="medal-count-oro" class="text-3xl font-black text-amber-300 mt-2">0</div>
+              <div class="text-[11px] text-amber-100/70 mt-0.5">Toca para ver todos os ouros</div>
+            </button>
 
-            <details class="bg-slate-900/90 rounded-2xl border border-slate-700/80 p-4">
-              <summary class="cursor-pointer font-bold text-sm text-pink-300">Ver todas as probas de Aire Libre 2025 (29) e Medalleiro</summary>
-              <div class="mt-4 grid md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <ul class="space-y-1">
-                  <li>01/02/25 • Torneo de Reis (Pontevedra) — 19</li>
-                  <li>29/03/25 • Xogade en Pista (Vigo) — 19</li>
-                  <li>05/04/25 • Xogade en Pista (Vigo)</li>
-                  <li>09/04/25 • Control Escola SGP (Pontevedra) — 12</li>
-                  <li>27/04/25 • Xogade en Pista (Pontevedra) — 5</li>
-                  <li>07/05/25 • Trofeo Boa Vila (Pontevedra) — 11</li>
-                  <li>09/05/25 • Xogade en Pista (Vigo) — 10</li>
-                  <li>10/05/25 • Xogade en Pista (Pontevedra) — 5</li>
-                  <li>17/05/25 • Series Municipais I Xornada (Vigo) — 9</li>
-                  <li>18/05/25 • Xogade Provincial Alevin (A Estrada) — 7</li>
-                  <li>24/05/25 • CTO de Galicia sub 10, sub 12 (A Coruña) — 10</li>
-                  <li>28/05/25 • Trofeo Gimnastica (Pontevedra) — 10</li>
-                  <li>31/05/25 • Xogade Provincial Benxamín (Vigo) — 3</li>
-                  <li>31/05/25 • II Xornadas Municipais (Vigo)</li>
-                  <li>31/05/25 • CTO Galicia sub 18 (Pontevedra) — 3</li>
-                </ul>
-                <ul class="space-y-1">
-                  <li>01/06/25 • CTO Galicia Master (Santiago) — 2</li>
-                  <li>08/06/25 • III Xornada Municipais (Vigo) — 7</li>
-                  <li>11/06/25 • XXX Trofeo Cidade Pontevedra (Pontevedra) — 8</li>
-                  <li>14/06/25 • XIII CTO de Galicia de clubs - sub 12 (Vigo) — 8</li>
-                  <li>15/06/25 • CTO de Galicia Sub 14 (Vigo) — 5</li>
-                  <li>21/06/25 • IV Xornada Series Municipais (Vigo) — 3</li>
-                  <li>22/06/25 • CTO de Galicia Sub 23 (Lugo) — 1</li>
-                  <li>28/06/25 • CTO de Galicia absoluto (Santiago) — 2</li>
-                  <li>03/07/25 • X Festa do atletismo Galego (Pontevedra) — 5</li>
-                  <li>06/07/25 • CTO de España sub 18 (Castello) — 1</li>
-                  <li>09/07/25 • Memorial Celso Mariño (Pontevedra) — 7</li>
-                  <li>09/11/25 • XII Milla Solidaria Anedia (Pontevedra) — 16</li>
-                  <li>20/12/25 • IX Trofeo do Nadal Celta Atletismo (Vigo) — 11</li>
-                  <li>27/12/25 • III Trofeo José Luis Torrado (Pontevedra) — 10</li>
-                </ul>
+            <button onclick="selectMedal('plata')" data-medal="plata" class="medal-btn bg-gradient-to-br from-slate-300/20 to-slate-900 border-2 border-slate-400/30 rounded-2xl p-4 text-left transition-all hover:scale-[1.02]">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-black uppercase tracking-wider text-slate-200">🥈 Pratas</span>
+                <span class="text-xs bg-slate-300/20 text-slate-200 px-2 py-0.5 rounded-full font-bold">Filtrar</span>
               </div>
-              <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-300 space-y-1">
-                <div class="font-bold text-pink-400">Medalleiro Campionatos Galegos 2025:</div>
-                <p>Guilherme Vicente Vaz (Plata lonxi, bronce altura), Nerea Lago Pires (Plata lonxi e triple, bronce altura), Manuel Ulla Rega (Plata 3.000 m), Gael Couñago Romasanta (Bronce, 2 Ouros e Plata en Altura), Andrés Corugeira Ligero (Plata xavalina e 1.500 m).</p>
+              <div id="medal-count-plata" class="text-3xl font-black text-slate-100 mt-2">0</div>
+              <div class="text-[11px] text-slate-300/70 mt-0.5">Toca para ver todas as pratas</div>
+            </button>
+
+            <button onclick="selectMedal('bronce')" data-medal="bronce" class="medal-btn bg-gradient-to-br from-orange-500/20 to-slate-900 border-2 border-orange-500/30 rounded-2xl p-4 text-left transition-all hover:scale-[1.02]">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-black uppercase tracking-wider text-orange-300">🥉 Bronces</span>
+                <span class="text-xs bg-orange-500/20 text-orange-200 px-2 py-0.5 rounded-full font-bold">Filtrar</span>
               </div>
-            </details>
+              <div id="medal-count-bronce" class="text-3xl font-black text-orange-300 mt-2">0</div>
+              <div class="text-[11px] text-orange-100/70 mt-0.5">Toca para ver todos os bronces</div>
+            </button>
           </div>
 
-          <!-- MEMORIA 2024 -->
-          <div class="bg-slate-800/80 border border-slate-700 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-700 pb-4">
-              <div>
-                <span class="text-[10px] font-black uppercase tracking-widest text-pink-400">Memorial Temporada</span>
-                <h4 class="text-2xl sm:text-3xl font-black text-white">2024 • 53 Probas</h4>
-              </div>
-              <div class="grid grid-cols-3 gap-2 text-center text-xs">
-                <div class="bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-700/60"><span class="font-black text-amber-300 text-sm">3</span> <span class="text-slate-400">Ouros</span></div>
-                <div class="bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-700/60"><span class="font-black text-slate-200 text-sm">16</span> <span class="text-slate-400">Pratas</span></div>
-                <div class="bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-700/60"><span class="font-black text-orange-300 text-sm">4</span> <span class="text-slate-400">Bronces</span></div>
-              </div>
+          <!-- PANEL DE MEDALLAS FILTRADAS -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 id="medal-panel-title" class="text-base sm:text-lg font-black text-white uppercase flex items-center gap-2">
+                <i data-lucide="trophy" class="w-5 h-5 text-pink-400"></i>
+                Medalleiro 2025
+              </h4>
+              <span id="season-summary-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-pink-500/15 text-pink-300 border border-pink-500/30">46 probas</span>
             </div>
-
-            <div class="grid lg:grid-cols-3 gap-4 text-xs">
-              <div class="bg-slate-900/80 rounded-2xl border border-slate-700/70 p-4 space-y-2">
-                <h5 class="font-black text-pink-400 uppercase">Campo a Través (5)</h5>
-                <ul class="space-y-1 text-slate-300">
-                  <li>07/01/24 • CTO Xunta de Galicia Cross (Ribadavia) — 11</li>
-                  <li>13/01/24 • CTO Xogade Cros Escolar (Ribadavia) — 1</li>
-                  <li>20/01/24 • CTO de Galicia sub 10,12 e 14 (A Rua) — 2</li>
-                  <li>01/12/24 • Memorial Belardino Alonso (Vigo) — 16</li>
-                  <li>08/12/24 • Trofeo Campo a Través Oia (Vigo) — 5</li>
-                </ul>
-              </div>
-              <div class="bg-slate-900/80 rounded-2xl border border-slate-700/70 p-4 space-y-2">
-                <h5 class="font-black text-pink-400 uppercase">Pista Cuberta (16 + España)</h5>
-                <ul class="space-y-1 text-slate-300 max-h-56 overflow-y-auto custom-scrollbar pr-1">
-                  <li>04/01/23 • V Control P.C Uberta S.G e Sada (Ourense) — 9</li>
-                  <li>19/01/23 • I Control AVA Pista Cuberta (Vigo) — 22</li>
-                  <li>21/01/24 • CTO de Galicia sub 23 (Ourense) — 2</li>
-                  <li>26/01/24 • I Trofeo Atletismo Celta Pista Cuberta (Vigo) — 18</li>
-                  <li>27/01/24 • CTO de Galicia Absoluto (Ourense) — 4</li>
-                  <li>28/01/24 • CTO de Galicia Master (Ourense) — 6</li>
-                  <li>02/02/24 • II Control Club Riazor (Coruña) — 1</li>
-                  <li>03/02/24 • CTO de Galicia Combinadas Abs e sub 20 (Ourense) — 1</li>
-                  <li>03/02/24 • Control FGA Pista Curta (Ourense) — 7</li>
-                  <li>04/02/24 • Control FGA Pista Curta (Ourense) — 1</li>
-                  <li>10/02/24 • CTO de Galicia Sub 16 (Ourense) — 4</li>
-                  <li>11/02/24 • CTO de Galicia Sub 18 (Ourense) — 5</li>
-                  <li>23/02/24 • Control Pista cuberta AVA (Vigo) — 26</li>
-                  <li>24/02/24 • CTO de Galicia sub 20 (Ourense) — 3</li>
-                  <li>09/03/24 • CTO de Galicia sub 14 (Ourense) — 3</li>
-                  <li>10/03/24 • CTO de Galicia sub 10- Sub 12 (A Coruña) — 9</li>
-                  <li>24/02/24 • CTO de España sub 18 P.C. (Sabadel) — 1</li>
-                </ul>
-              </div>
-              <div class="bg-slate-900/80 rounded-2xl border border-slate-700/70 p-4 space-y-2">
-                <h5 class="font-black text-pink-400 uppercase">Populares (3) e España A.L. (1)</h5>
-                <ul class="space-y-1 text-slate-300">
-                  <li>06/04/24 • Carreira Popular San Telmo (Tui) — 9</li>
-                  <li>14/09/24 • III Carreira Popular das Dores (Pontecaldelas) — 22</li>
-                  <li>12/10/24 • XIV Pinga Pinga (Marin) — 16</li>
-                  <li>07/07/24 • CTO de España sub 18 A.L. (Malaga) — 1</li>
-                </ul>
-              </div>
-            </div>
-
-            <details class="bg-slate-900/90 rounded-2xl border border-slate-700/80 p-4">
-              <summary class="cursor-pointer font-bold text-sm text-pink-300">Ver todas as probas de Aire Libre 2024 (30) e Medalleiro</summary>
-              <div class="mt-4 grid md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <ul class="space-y-1">
-                  <li>05/01/24 • V Torneo de Reis (Pontevedra) — 26</li>
-                  <li>13/01/24 • Control FGA -Aire Libre (Vigo) — 31</li>
-                  <li>11/02/24 • Control FGA -Aire Libre (Vigo) — 13</li>
-                  <li>02/03/24 • Xogade atletismo en Pista (Vigo) — 23</li>
-                  <li>06/04/24 • XXXVI Trofeo Reconquista (Vigo) — 11</li>
-                  <li>06/04/24 • Xogade III Xornada (Vigo) — 24</li>
-                  <li>13/04/24 • Xogade IV xornada (Vigo) — 25</li>
-                  <li>20/04/24 • Criterium Combinadas (Vigo) — 1</li>
-                  <li>20/04/24 • Control FGA (Vigo) — 11</li>
-                  <li>21/04/24 • Control FGA (Vigo) — 9</li>
-                  <li>24/04/24 • I Control Escola Atletismo SGP (Pontevedra) — 7</li>
-                  <li>11/05/24 • Series Municipais I Xornada (Vigo) — 7</li>
-                  <li>17/05/24 • Gran Premio Internacional de Vigo (Vigo) — 4</li>
-                  <li>25/05/24 • Provincial xogade sub 10,12 e 14 (Vigo) — 19</li>
-                  <li>26/05/24 • CTO de Galicia Master (Vigo) — 4</li>
-                </ul>
-                <ul class="space-y-1">
-                  <li>01-02/06/24 • CTO absoluto Combinadas (Santiago) — 1</li>
-                  <li>01-02/06/24 • Control FGA Aire Libre (Santiago) — 7</li>
-                  <li>08/06/24 • CTO de Galicia sub 10, sub 12 (A Coruña) — 12</li>
-                  <li>09/06/24 • CTO de Galicia sub 18 (Vigo) — 5</li>
-                  <li>15/06/24 • Cto de Galicia Abs e sub 23 (Vigo) — 5</li>
-                  <li>23/06/24 • Series Municipais III Xornada (Vigo) — 7</li>
-                  <li>26/06/24 • Trofeo Boa Vila (Pontevedra) — 11</li>
-                  <li>04/07/24 • XLVIII Trofeo Gimnastica (Pontevedra) — 6</li>
-                  <li>06/07/24 • CTO de Galicia Sub 16 (Pontevedra) — 3</li>
-                  <li>07/07/24 • Cto de España sub 18 (Malaga) — 1</li>
-                  <li>12/07/24 • Festa do Atletismo Galego (Pontevedra) — 13</li>
-                  <li>13/07/24 • CTO Xunta de Galicia Sub 20 (Santiago) — 2</li>
-                  <li>28/09/24 • XXIV Milla Urbana de Marin (Marin) — 23</li>
-                  <li>30/11/24 • Trofeo Cidade de Pontevedra (Pontevedra) — 23</li>
-                </ul>
-              </div>
-              <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-300 space-y-1">
-                <div class="font-bold text-pink-400">Medalleiro Campionatos Galegos 2024:</div>
-                <p>Gael Couñago Romasanta (2 Ouros sub 18 altura, Pratas abs/altura), Nerea Lago Píres (Oro triplo, Pratas combinadas/peso/heptatlon/altura), Anton Amoedo Gimenez (Plata 3.000 M 50), Andres Fervenza Fragueiro (Plata 3.000 M 55), Ana Romasanta Martínez (Pratas peso/xavalina), Guilherme Vicente Vaz (Plata lonxitud, 2 bronces), Carmela Santos Fernández (Bronce altura), Raquel Sueiro Martínez (Bronce 400 m), Ivan Lago Fontan (Plata altura), Sabela Muiños Orge (Plata 50 m).</p>
-              </div>
-            </details>
+            <div id="medal-cards-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
           </div>
 
-          <!-- MEMORIA 2023 -->
-          <div class="bg-slate-800/80 border border-slate-700 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-700 pb-4">
-              <div>
-                <span class="text-[10px] font-black uppercase tracking-widest text-pink-400">Memorial Temporada</span>
-                <h4 class="text-2xl sm:text-3xl font-black text-white">2023 • 54 Probas</h4>
-              </div>
-              <div class="grid grid-cols-3 gap-2 text-center text-xs">
-                <div class="bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-700/60"><span class="font-black text-amber-300 text-sm">5</span> <span class="text-slate-400">Ouros</span></div>
-                <div class="bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-700/60"><span class="font-black text-slate-200 text-sm">3</span> <span class="text-slate-400">Pratas</span></div>
-                <div class="bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-700/60"><span class="font-black text-orange-300 text-sm">6</span> <span class="text-slate-400">Bronces</span></div>
+          <!-- COMPETICIÓNS CON FILTROS Y BUSCADOR -->
+          <div class="space-y-4 pt-2">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+              <h4 class="text-base sm:text-lg font-black text-white uppercase flex items-center gap-2">
+                <i data-lucide="list-checks" class="w-5 h-5 text-pink-400"></i>
+                Todas as Competicións (<span id="comp-count">0</span>)
+              </h4>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="comp-search" oninput="renderCompetitions()" type="text" placeholder="Buscar proba ou localidade..." class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-pink-500">
               </div>
             </div>
 
-            <div class="grid lg:grid-cols-3 gap-4 text-xs">
-              <div class="bg-slate-900/80 rounded-2xl border border-slate-700/70 p-4 space-y-2">
-                <h5 class="font-black text-pink-400 uppercase">Campo a Través (7)</h5>
-                <ul class="space-y-1 text-slate-300">
-                  <li>15/01/23 • XXI Cross Ándres Abanqueiro (Vigo) — 17</li>
-                  <li>29/01/23 • CTO de Galicia Campo a Través (Ribadavia) — 12</li>
-                  <li>12/02/23 • Provincial Xogade C. Través (Vigo) — 15</li>
-                  <li>04/03/23 • CTO xogade C. través (A Pobra do Caramiñal) — 1</li>
-                  <li>05/11/23 • Cros Illa das Esculturas (Pontevedra) — 25</li>
-                  <li>26/11/23 • Belardino Alonso (Vigo) — 26</li>
-                  <li>16/12/23 • Cross Abanqueiro Provincial Xo (Vigo) — 15</li>
-                </ul>
-              </div>
-              <div class="bg-slate-900/80 rounded-2xl border border-slate-700/70 p-4 space-y-2">
-                <h5 class="font-black text-pink-400 uppercase">Pista Cuberta (9 + España)</h5>
-                <ul class="space-y-1 text-slate-300 max-h-56 overflow-y-auto custom-scrollbar pr-1">
-                  <li>08/01/23 • Control FGA pista cuberta (Ourense) — 13</li>
-                  <li>14/01/23 • Control en Pista Cuberta (Ourense) — 11</li>
-                  <li>21/01/23 • XXXVIII Campionato de Galicia absoluto (Ourense) — 5</li>
-                  <li>04/02/23 • CTO de Galicia Sub 10,12 e sub 14 (Ourense) — 5</li>
-                  <li>18/02/23 • CTO de Galicia Sub 20 (Ourense) — 5</li>
-                  <li>26/02/23 • CTO de Galicia Sub 18 (Ourense) — 2</li>
-                  <li>11/03/23 • CTO de Galicia Sub 16 (Ourense) — 6</li>
-                  <li>17/05/23 • Control Xunta de Galicia (Vigo) — 4</li>
-                  <li>23/12/23 • Control de Marcas Pista Cuberta C.A.R (Ourense) — 43</li>
-                  <li>26/03/23 • CTO de España P.C. (Ourense) — 1</li>
-                </ul>
-              </div>
-              <div class="bg-slate-900/80 rounded-2xl border border-slate-700/70 p-4 space-y-2">
-                <h5 class="font-black text-pink-400 uppercase">Populares (2) e España A.L. (1)</h5>
-                <ul class="space-y-1 text-slate-300">
-                  <li>05/03/23 • II Carreira pola Igualdade (Naron) — 1</li>
-                  <li>29/09/23 • XXIV Milla Urbana San Miguel (Marin) — 31</li>
-                  <li>25/06/23 • CTO de España sub 16 A.L. (La Nucia) — 1</li>
-                </ul>
-              </div>
+            <div id="comp-category-tabs" class="flex flex-wrap gap-2 text-xs">
+              <button onclick="selectCategory('all')" data-cat="all" class="cat-btn px-3 py-1.5 rounded-full font-bold bg-pink-600 text-white">Todas</button>
+              <button onclick="selectCategory('Campo a Través')" data-cat="Campo a Través" class="cat-btn px-3 py-1.5 rounded-full font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-pink-500/50">Campo a Través</button>
+              <button onclick="selectCategory('Pista Cuberta')" data-cat="Pista Cuberta" class="cat-btn px-3 py-1.5 rounded-full font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-pink-500/50">Pista Cuberta</button>
+              <button onclick="selectCategory('Aire Libre')" data-cat="Aire Libre" class="cat-btn px-3 py-1.5 rounded-full font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-pink-500/50">Aire Libre</button>
+              <button onclick="selectCategory('Populares')" data-cat="Populares" class="cat-btn px-3 py-1.5 rounded-full font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-pink-500/50">Populares</button>
+              <button onclick="selectCategory('España')" data-cat="España" class="cat-btn px-3 py-1.5 rounded-full font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-pink-500/50">Cto. España</button>
             </div>
 
-            <details class="bg-slate-900/90 rounded-2xl border border-slate-700/80 p-4">
-              <summary class="cursor-pointer font-bold text-sm text-pink-300">Ver todas as probas de Aire Libre 2023 (33+) e Medalleiro</summary>
-              <div class="mt-4 grid md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <ul class="space-y-1">
-                  <li>05/01/23 • V Torneo de Reis (Pontevedra) — 31</li>
-                  <li>22/01/23 • Control Solidario (Pontevedra) — 22</li>
-                  <li>04/02/23 • Control FGA (Pontevedra) — 14</li>
-                  <li>15/03/23 • Xogade 1ª xornada (Vigo) — 20</li>
-                  <li>01/04/23 • XXXIV Reconquista (Vigo) — 16</li>
-                  <li>16/04/23 • Xogade Pista xornada B (Pontevedra) — 17</li>
-                  <li>22/04/23 • Control Menores Vila de Cangas (Vigo) — 14</li>
-                  <li>23/04/23 • Xogade Atletismo pista Xornada aber (Pontevedra) — 9</li>
-                  <li>23/04/23 • Control Marcas Santiago (Santiago) — 1</li>
-                  <li>26/04/23 • Trofeo Boa Vila (Pontevedra) — 14</li>
-                  <li>07/05/23 • Control de Marcas C.A.R (Pontevedra) — 39</li>
-                  <li>13/05/23 • Xogade Alevin e benxamin equipos (Pontevedra) — 15</li>
-                  <li>18/05/23 • Trofeo Gimnastica (Pontevedra) — 29</li>
-                  <li>20/05/23 • Provincial xogade Infantil (Pontevedra) — 2</li>
-                  <li>21/05/23 • II Xornada Series Municipais (Vigo) — 15</li>
-                  <li>27/05/23 • CTO de Galicia Sub 18 (Coruña) — 2</li>
-                  <li>28/05/23 • CTO de Galicia Sub 16 (Coruña) — 4</li>
-                  <li>31/05/23 • Trofeo Cidade de Pontevedra (Pontevedra) — 25</li>
-                  <li>01/06/23 • Trofeo AVA - Eugenio Torres (Vigo) — 14</li>
-                  <li>10/06/23 • Xogade Provincial Benxamín (Pontevedra) — 8</li>
-                  <li>10/06/23 • III Trofeo Mariano Castiñeiras (Lugo) — 2</li>
-                </ul>
-                <ul class="space-y-1">
-                  <li>17/06/23 • CTO Absoluto e Sub 23 (Santiago) — 7</li>
-                  <li>18/06/23 • CTO Sub 14 (O Barco) — 2</li>
-                  <li>21/06/23 • Memorial Celso Mariño (Pontevedra) — 17</li>
-                  <li>23/06/23 • XV Trofeo Alfonso Posada (Vigo) — 1</li>
-                  <li>25/06/23 • CTO sub 10 e sub 12 (Pereiro) — 6</li>
-                  <li>02/07/23 • I Control Atletismo Barbanza (A Pobra) — 13</li>
-                  <li>07/07/23 • Trofeo Peregrina (Pontevedra) — 17</li>
-                  <li>08/07/23 • CTO de Galicia sub 20 (Santiago) — 4</li>
-                  <li>12/07/23 • VIII Festa do Atletismo (Pontevedra) — 29</li>
-                  <li>04/11/23 • III Xornada Series Municipais (Vigo) — 10</li>
-                  <li>12/11/23 • IV Xornada series Municipais (Vigo) — 13</li>
-                  <li>12/11/23 • X Milla Solidaria Anedia (Pontevedra) — 18</li>
-                  <li>17/12/23 • VII Trofeo Solidario Celta (Vigo) — 21</li>
-                  <li>28/12/23 • I Trofeo José Luis Torrado Festa HQR (Pontevedra) — 24</li>
-                </ul>
-              </div>
-              <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-300 space-y-1">
-                <div class="font-bold text-pink-400">Medalleiro Campionatos Galegos 2023:</div>
-                <p>Adrián Sacristán Manuel (3 Ouros: Cros, 1.000 m P.C., 500 m A.L.), Gael Couñago Romasanta (2 Ouros Altura P.C. e A.L.), Guilherme Vicente Vaz (2 bronces P.C., prata 200 m A.L.), Ivan Lago Fontan (Bronce Altura), Nerea Lago Pires (Bronce triple, prata/bronce P.C.), Sabela Muiños Orge (Plata 500 m, bronce s. Altura).</p>
-              </div>
-            </details>
+            <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/80 max-h-[420px] overflow-y-auto custom-scrollbar">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="sticky top-0 bg-slate-800 text-pink-400 uppercase text-[11px] tracking-wider">
+                  <tr>
+                    <th class="py-3 px-4 font-bold">Data</th>
+                    <th class="py-3 px-4 font-bold">Modalidade</th>
+                    <th class="py-3 px-4 font-bold">Proba</th>
+                    <th class="py-3 px-4 font-bold">Localidade</th>
+                    <th class="py-3 px-4 font-bold text-right">Part.</th>
+                  </tr>
+                </thead>
+                <tbody id="comp-table-body" class="divide-y divide-slate-800/80 text-slate-200"></tbody>
+              </table>
+            </div>
           </div>
         </div>
 
@@ -1137,7 +923,7 @@
       </div>
     </section>
 
-    <!-- PATROCINADORES E INSTITUCIÓNS (ENTIDADES COLABORADORAS E INSTITUCIÓNS XUNTAS) -->
+    <!-- PATROCINADORES E INSTITUCIÓNS -->
     <section id="patrocinadores" class="tab-content py-16 sm:py-20 bg-slate-900">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
         <div class="text-center max-w-3xl mx-auto space-y-4">
@@ -1149,7 +935,6 @@
           </p>
         </div>
 
-        <!-- PATROCINADOR PRINCIPAL -->
         <div class="max-w-3xl mx-auto">
           <div class="text-center mb-4">
             <span class="px-4 py-1 bg-pink-500/20 text-pink-400 text-xs font-black rounded-full border border-pink-500/40 uppercase tracking-widest">
@@ -1162,7 +947,6 @@
           </div>
         </div>
 
-        <!-- EMPRESAS PATROCINADORAS -->
         <div>
           <h3 class="text-center text-sm font-bold uppercase tracking-wider text-pink-400 mb-6">Empresas Patrocinadoras</h3>
           <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
@@ -1173,7 +957,6 @@
           </div>
         </div>
 
-        <!-- ENTIDADES COLABORADORAS E INSTITUCIÓNS PÚBLICAS (XUNTAS) -->
         <div class="pt-6 border-t border-slate-800">
           <h3 class="text-center text-sm font-bold uppercase tracking-wider text-pink-400 mb-6">Entidades Colaboradoras e Institucións Públicas</h3>
           <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 sm:gap-6 max-w-5xl mx-auto">
@@ -1278,6 +1061,336 @@
 
   <!-- SCRIPT LÓXICO -->
   <script>
+    const MEMORIAS_DATA = {
+      2025: {
+        probas: 46,
+        medals: [
+          { type: 'oro', atleta: 'Gael Couñago Romasanta', proba: 'Salto de Altura', cto: 'Cto. Galego' },
+          { type: 'oro', atleta: 'Gael Couñago Romasanta', proba: 'Salto de Altura', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Guilherme Vicente Vaz', proba: 'Lonxitude', cto: 'Cto. Galego' },
+          { type: 'bronce', atleta: 'Guilherme Vicente Vaz', proba: 'Altura', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Nerea Lago Pires', proba: 'Lonxitude', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Nerea Lago Pires', proba: 'Triple', cto: 'Cto. Galego' },
+          { type: 'bronce', atleta: 'Nerea Lago Pires', proba: 'Altura', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Manuel Ulla Rega', proba: '3.000 m', cto: 'Cto. Galego' },
+          { type: 'bronce', atleta: 'Gael Couñago Romasanta', proba: 'Salto de Altura', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Gael Couñago Romasanta', proba: 'Salto de Altura', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Andrés Corugeira Ligero', proba: 'Xavalina', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Andrés Corugeira Ligero', proba: '1.500 m', cto: 'Cto. Galego' }
+        ],
+        competitions: [
+          ['11/01/25', 'Campo a Través', 'CTo de Galicia Cros Xogade', 'Poio', '1'],
+          ['19/01/25', 'Campo a Través', 'CTO Galicia Cros sub 10,12,14', 'Pobra Caramiñal', '9'],
+          ['23/11/25', 'Campo a Través', 'Belarmino Alonso', 'Vigo', '17'],
+          ['17/01/25', 'Pista Cuberta', 'Control AVA Pista curta', 'Vigo', '9'],
+          ['26/01/25', 'Pista Cuberta', 'CTO de Galicia sub 23 pista curta', 'Ourense', '3'],
+          ['01/02/25', 'Pista Cuberta', 'CTO de Galicia Master pista curta', 'Ourense', '1'],
+          ['02/02/25', 'Pista Cuberta', 'CTO de Galicia Absoluto', 'Ourense', '3'],
+          ['15/02/25', 'Pista Cuberta', 'CTO de Galicia Sub 18', 'Ourense', '3'],
+          ['16/02/25', 'Pista Cuberta', 'CTO de Galicia sub 20', 'Ourense', '1'],
+          ['22/02/25', 'Pista Cuberta', 'CTO de Galicia sub 16', 'Ourense', '2'],
+          ['08/03/25', 'Pista Cuberta', 'CTO de Galicia sub 10, sub 12', 'Ourense', '-'],
+          ['09/03/25', 'Pista Cuberta', 'CTO de Galicia Sub 14', 'Ourense', '-'],
+          ['05/12/25', 'Pista Cuberta', 'Control AVA en pista cuberta', 'Vigo', '16'],
+          ['19/12/25', 'Pista Cuberta', 'III Control AVA en pista cuberta', 'Vigo', '1'],
+          ['28/12/25', 'Pista Cuberta', 'Control Federación Galega', 'Ourense', '4'],
+          ['01/02/25', 'Aire Libre', 'Torneo de Reis', 'Pontevedra', '19'],
+          ['29/03/25', 'Aire Libre', 'Xogade en Pista', 'Vigo', '19'],
+          ['05/04/25', 'Aire Libre', 'Xogade en Pista', 'Vigo', '-'],
+          ['09/04/25', 'Aire Libre', 'Control Escola SGP', 'Pontevedra', '12'],
+          ['27/04/25', 'Aire Libre', 'Xogade en Pista', 'Pontevedra', '5'],
+          ['07/05/25', 'Aire Libre', 'Trofeo Boa Vila', 'Pontevedra', '11'],
+          ['09/05/25', 'Aire Libre', 'Xogade en Pista', 'Vigo', '10'],
+          ['10/05/25', 'Aire Libre', 'Xogade en Pista', 'Pontevedra', '5'],
+          ['17/05/25', 'Aire Libre', 'Series Municipais I Xornada', 'Vigo', '9'],
+          ['18/05/25', 'Aire Libre', 'Xogade Provincial Alevin', 'A Estrada', '7'],
+          ['24/05/25', 'Aire Libre', 'CTO de Galicia sub 10, sub 12', 'A Coruña', '10'],
+          ['28/05/25', 'Aire Libre', 'Trofeo Gimnastica', 'Pontevedra', '10'],
+          ['31/05/25', 'Aire Libre', 'Xogade Provincial Benxamín', 'Vigo', '3'],
+          ['31/05/25', 'Aire Libre', 'II Xornadas Municipais', 'Vigo', '-'],
+          ['31/05/25', 'Aire Libre', 'CTO Galicia sub 18', 'Pontevedra', '3'],
+          ['01/06/25', 'Aire Libre', 'CTO Galicia Master', 'Santiago', '2'],
+          ['08/06/25', 'Aire Libre', 'III Xornada Municipais', 'Vigo', '7'],
+          ['11/06/25', 'Aire Libre', 'XXX Trofeo Cidade Pontevedra', 'Pontevedra', '8'],
+          ['14/06/25', 'Aire Libre', 'XIII CTO de Galicia de clubs - sub 12', 'Vigo', '8'],
+          ['15/06/25', 'Aire Libre', 'CTO de Galicia Sub 14', 'Vigo', '5'],
+          ['21/06/25', 'Aire Libre', 'IV Xornada Series Municipais', 'Vigo', '3'],
+          ['22/06/25', 'Aire Libre', 'CTO de Galicia Sub 23', 'Lugo', '1'],
+          ['28/06/25', 'Aire Libre', 'CTO de Galicia absoluto', 'Santiago', '2'],
+          ['03/07/25', 'Aire Libre', 'X Festa do atletismo Galego', 'Pontevedra', '5'],
+          ['06/07/25', 'Aire Libre', 'CTO de España sub 18', 'Castello', '1'],
+          ['09/07/25', 'Aire Libre', 'Memorial Celso Mariño', 'Pontevedra', '7'],
+          ['09/11/25', 'Aire Libre', 'XII Milla Solidaria Anedia', 'Pontevedra', '16'],
+          ['20/12/25', 'Aire Libre', 'IX Trofeo do Nadal Celta Atletismo', 'Vigo', '11'],
+          ['27/12/25', 'Aire Libre', 'III Trofeo José Luis Torrado', 'Pontevedra', '10'],
+          ['27/09/25', 'Populares', 'XXVI Milla San Miguel de Marin', 'Marin', '15'],
+          ['01/03/25', 'España', 'CTO de España Sub 18 (P.C.)', 'Valencia', '1'],
+          ['06/07/25', 'España', 'CTO de España Sub 18 (A.L.)', 'Castello', '1']
+        ]
+      },
+      2024: {
+        probas: 53,
+        medals: [
+          { type: 'oro', atleta: 'Gael Couñago Romasanta', proba: 'Altura Sub 18', cto: 'Cto. Galego' },
+          { type: 'oro', atleta: 'Gael Couñago Romasanta', proba: 'Altura Sub 18', cto: 'Cto. Galego' },
+          { type: 'oro', atleta: 'Nerea Lago Píres', proba: 'Triple Sub 20', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Gael Couñago Romasanta', proba: 'Altura Absoluto', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Gael Couñago Romasanta', proba: 'Altura ABS', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Anton Amoedo Gimenez', proba: '3.000 m M50', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Andres Fervenza Fragueiro', proba: '3.000 m M55', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Ana Romasanta Martínez', proba: 'Peso F40', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Ana Romasanta Martínez', proba: 'Xavalina Máster', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Ana Romasanta Martínez', proba: 'Peso Máster', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Nerea Lago Píres', proba: 'Combinadas Abs', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Nerea Lago Píres', proba: 'Combinadas Sub 20', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Nerea Lago Píres', proba: 'Peso Sub 20', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Nerea Lago Píres', proba: 'Heptatlon ABS', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Nerea Lago Píres', proba: 'Altura Sub 20', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Guilherme Vicente Vaz', proba: 'Lonxitude Sub 20', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Ivan Lago Fontan', proba: 'Altura Sub 23', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Sabela Muiños Orge', proba: '50 m Sub 10', cto: 'Cto. Galego' },
+          { type: 'bronce', atleta: 'Guilherme Vicente Vaz', proba: 'Altura Sub 20', cto: 'Cto. Galego' },
+          { type: 'bronce', atleta: 'Guilherme Vicente Vaz', proba: '200 m Sub 20', cto: 'Cto. Galego' },
+          { type: 'bronce', atleta: 'Carmela Santos Fernández', proba: 'Altura Sub 12', cto: 'Cto. Galego' },
+          { type: 'bronce', atleta: 'Raquel Sueiro Martínez', proba: '400 m Máster', cto: 'Cto. Galego' }
+        ],
+        competitions: [
+          ['07/01/24', 'Campo a Través', 'CTO Xunta de Galicia Cross', 'Ribadavia', '11'],
+          ['13/01/24', 'Campo a Través', 'CTO Xogade Cros Escolar', 'Ribadavia', '1'],
+          ['20/01/24', 'Campo a Través', 'CTO de Galicia sub 10,12 e 14', 'A Rua', '2'],
+          ['01/12/24', 'Campo a Través', 'Memorial Belardino Alonso', 'Vigo', '16'],
+          ['08/12/24', 'Campo a Través', 'Trofeo Campo a Través Oia', 'Vigo', '5'],
+          ['04/01/23', 'Pista Cuberta', 'V Control P.C Uberta S.G e Sada', 'Ourense', '9'],
+          ['19/01/23', 'Pista Cuberta', 'I Control AVA Pista Cuberta', 'Vigo', '22'],
+          ['21/01/24', 'Pista Cuberta', 'CTO de Galicia sub 23', 'Ourense', '2'],
+          ['26/01/24', 'Pista Cuberta', 'I Trofeo Atletismo Celta Pista Cuberta', 'Vigo', '18'],
+          ['27/01/24', 'Pista Cuberta', 'CTO de Galicia Absoluto', 'Ourense', '4'],
+          ['28/01/24', 'Pista Cuberta', 'CTO de Galicia Master', 'Ourense', '6'],
+          ['02/02/24', 'Pista Cuberta', 'II Control Club Riazor', 'Coruña', '1'],
+          ['03/02/24', 'Pista Cuberta', 'CTO de Galicia Combinadas Abs e sub 20', 'Ourense', '1'],
+          ['03/02/24', 'Pista Cuberta', 'Control FGA Pista Curta', 'Ourense', '7'],
+          ['04/02/24', 'Pista Cuberta', 'Control FGA Pista Curta', 'Ourense', '1'],
+          ['10/02/24', 'Pista Cuberta', 'CTO de Galicia Sub 16', 'Ourense', '4'],
+          ['11/02/24', 'Pista Cuberta', 'CTO de Galicia Sub 18', 'Ourense', '5'],
+          ['23/02/24', 'Pista Cuberta', 'Control Pista cuberta AVA', 'Vigo', '26'],
+          ['24/02/24', 'Pista Cuberta', 'CTO de Galicia sub 20', 'Ourense', '3'],
+          ['09/03/24', 'Pista Cuberta', 'CTO de Galicia sub 14', 'Ourense', '3'],
+          ['10/03/24', 'Pista Cuberta', 'CTO de Galicia sub 10- Sub 12', 'A Coruña', '9'],
+          ['05/01/24', 'Aire Libre', 'V Torneo de Reis', 'Pontevedra', '26'],
+          ['13/01/24', 'Aire Libre', 'Control FGA -Aire Libre', 'Vigo', '31'],
+          ['11/02/24', 'Aire Libre', 'Control FGA -Aire Libre', 'Vigo', '13'],
+          ['02/03/24', 'Aire Libre', 'Xogade atletismo en Pista', 'Vigo', '23'],
+          ['06/04/24', 'Aire Libre', 'XXXVI Trofeo Reconquista', 'Vigo', '11'],
+          ['06/04/24', 'Aire Libre', 'Xogade III Xornada', 'Vigo', '24'],
+          ['13/04/24', 'Aire Libre', 'Xogade IV xornada', 'Vigo', '25'],
+          ['20/04/24', 'Aire Libre', 'Criterium Combinadas', 'Vigo', '1'],
+          ['20/04/24', 'Aire Libre', 'Control FGA', 'Vigo', '11'],
+          ['21/04/24', 'Aire Libre', 'Control FGA', 'Vigo', '9'],
+          ['24/04/24', 'Aire Libre', 'I Control Escola Atletismo SGP', 'Pontevedra', '7'],
+          ['11/05/24', 'Aire Libre', 'Series Municipais I Xornada', 'Vigo', '7'],
+          ['17/05/24', 'Aire Libre', 'Gran Premio Internacional de Vigo', 'Vigo', '4'],
+          ['25/05/24', 'Aire Libre', 'Provincial xogade sub 10,12 e 14', 'Vigo', '19'],
+          ['26/05/24', 'Aire Libre', 'CTO de Galicia Master', 'Vigo', '4'],
+          ['01-02/06/24', 'Aire Libre', 'CTO absoluto Combinadas', 'Santiago', '1'],
+          ['01-02/06/24', 'Aire Libre', 'Control FGA Aire Libre', 'Santiago', '7'],
+          ['08/06/24', 'Aire Libre', 'CTO de Galicia sub 10, sub 12', 'A Coruña', '12'],
+          ['09/06/24', 'Aire Libre', 'CTO de Galicia sub 18', 'Vigo', '5'],
+          ['15/06/24', 'Aire Libre', 'Cto de Galicia Abs e sub 23', 'Vigo', '5'],
+          ['23/06/24', 'Aire Libre', 'Series Municipais III Xornada', 'Vigo', '7'],
+          ['26/06/24', 'Aire Libre', 'Trofeo Boa Vila', 'Pontevedra', '11'],
+          ['04/07/24', 'Aire Libre', 'XLVIII Trofeo Gimnastica', 'Pontevedra', '6'],
+          ['06/07/24', 'Aire Libre', 'CTO de Galicia Sub 16', 'Pontevedra', '3'],
+          ['07/07/24', 'Aire Libre', 'Cto de España sub 18', 'Malaga', '1'],
+          ['12/07/24', 'Aire Libre', 'Festa do Atletismo Galego', 'Pontevedra', '13'],
+          ['13/07/24', 'Aire Libre', 'CTO Xunta de Galicia Sub 20', 'Santiago', '2'],
+          ['28/09/24', 'Aire Libre', 'XXIV Milla Urbana de Marin', 'Marin', '23'],
+          ['30/11/24', 'Aire Libre', 'Trofeo Cidade de Pontevedra', 'Pontevedra', '23'],
+          ['06/04/24', 'Populares', 'Carreira Popular San Telmo', 'Tui', '9'],
+          ['14/09/24', 'Populares', 'III Carreira Popular das Dores', 'Pontecaldelas', '22'],
+          ['12/10/24', 'Populares', 'XIV Pinga Pinga', 'Marin', '16'],
+          ['24/02/24', 'España', 'CTO de España sub 18 (P.C.)', 'Sabadel', '1'],
+          ['07/07/24', 'España', 'CTO de España sub 18 (A.L.)', 'Malaga', '1']
+        ]
+      },
+      2023: {
+        probas: 54,
+        medals: [
+          { type: 'oro', atleta: 'Adrián Sacristán Manuel', proba: 'Campo a Través', cto: 'Cto. Galego' },
+          { type: 'oro', atleta: 'Adrián Sacristán Manuel', proba: '1.000 m Sub 10 P.C.', cto: 'Cto. Galego' },
+          { type: 'oro', atleta: 'Adrián Sacristán Manuel', proba: '500 m Sub 10 A.L.', cto: 'Cto. Galego' },
+          { type: 'oro', atleta: 'Gael Couñago Romasanta', proba: 'Altura Sub 16 P.C.', cto: 'Cto. Galego' },
+          { type: 'oro', atleta: 'Gael Couñago Romasanta', proba: 'Altura Sub 16 A.L.', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Guilherme Vicente Vaz', proba: '200 m Sub 20 A.L.', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Nerea Lago Píres', proba: 'Triple / Altura P.C.', cto: 'Cto. Galego' },
+          { type: 'plata', atleta: 'Sabela Muiños Orge', proba: '500 m Sub 10 A.L.', cto: 'Cto. Galego' },
+          { type: 'bronce', atleta: 'Guilherme Vicente Vaz', proba: '200 m P.C.', cto: 'Cto. Galego' },
+          { type: 'bronce', atleta: 'Guilherme Vicente Vaz', proba: 'Lonxitude P.C.', cto: 'Cto. Galego' },
+          { type: 'bronce', atleta: 'Ivan Lago Fontan', proba: 'Altura Abs / Sub 23', cto: 'Cto. Galego' },
+          { type: 'bronce', atleta: 'Nerea Lago Pires', proba: 'Triple Sub 20 A.L.', cto: 'Cto. Galego' },
+          { type: 'bronce', atleta: 'Nerea Lago Píres', proba: 'Triple / Altura P.C.', cto: 'Cto. Galego' },
+          { type: 'bronce', atleta: 'Sabela Muiños Orge', proba: 'Salto de Altura Sub 10', cto: 'Cto. Galego' }
+        ],
+        competitions: [
+          ['15/01/23', 'Campo a Través', 'XXI Cross Ándres Abanqueiro', 'Vigo', '17'],
+          ['29/01/23', 'Campo a Través', 'CTO de Galicia Campo a Través', 'Ribadavia', '12'],
+          ['12/02/23', 'Campo a Través', 'Provincial Xogade C. Través', 'Vigo', '15'],
+          ['04/03/23', 'Campo a Través', 'CTO xogade C. través', 'A Pobra do Caramiñal', '1'],
+          ['05/11/23', 'Campo a Través', 'Cros Illa das Esculturas', 'Pontevedra', '25'],
+          ['26/11/23', 'Campo a Través', 'Belardino Alonso', 'Vigo', '26'],
+          ['16/12/23', 'Campo a Través', 'Cross Abanqueiro Provincial Xo', 'Vigo', '15'],
+          ['08/01/23', 'Pista Cuberta', 'Control FGA pista cuberta', 'Ourense', '13'],
+          ['14/01/23', 'Pista Cuberta', 'Control en Pista Cuberta', 'Ourense', '11'],
+          ['21/01/23', 'Pista Cuberta', 'XXXVIII Campionato de Galicia absoluto', 'Ourense', '5'],
+          ['04/02/23', 'Pista Cuberta', 'CTO de Galicia Sub 10,12 e sub 14', 'Ourense', '5'],
+          ['18/02/23', 'Pista Cuberta', 'CTO de Galicia Sub 20', 'Ourense', '5'],
+          ['26/02/23', 'Pista Cuberta', 'CTO de Galicia Sub 18', 'Ourense', '2'],
+          ['11/03/23', 'Pista Cuberta', 'CTO de Galicia Sub 16', 'Ourense', '6'],
+          ['17/05/23', 'Pista Cuberta', 'Control Xunta de Galicia', 'Vigo', '4'],
+          ['23/12/23', 'Pista Cuberta', 'Control de Marcas Pista Cuberta C.A.R', 'Ourense', '43'],
+          ['05/01/23', 'Aire Libre', 'V Torneo de Reis', 'Pontevedra', '31'],
+          ['22/01/23', 'Aire Libre', 'Control Solidario', 'Pontevedra', '22'],
+          ['04/02/23', 'Aire Libre', 'Control FGA', 'Pontevedra', '14'],
+          ['15/03/23', 'Aire Libre', 'Xogade 1ª xornada', 'Vigo', '20'],
+          ['01/04/23', 'Aire Libre', 'XXXIV Reconquista', 'Vigo', '16'],
+          ['16/04/23', 'Aire Libre', 'Xogade Pista xornada B', 'Pontevedra', '17'],
+          ['22/04/23', 'Aire Libre', 'Control Menores Vila de Cangas', 'Vigo', '14'],
+          ['23/04/23', 'Aire Libre', 'Xogade Atletismo pista Xornada aber', 'Pontevedra', '9'],
+          ['23/04/23', 'Aire Libre', 'Control Marcas Santiago', 'Santiago', '1'],
+          ['26/04/23', 'Aire Libre', 'Trofeo Boa Vila', 'Pontevedra', '14'],
+          ['07/05/23', 'Aire Libre', 'Control de Marcas C.A.R', 'Pontevedra', '39'],
+          ['13/05/23', 'Aire Libre', 'Xogade Alevin e benxamin equipos', 'Pontevedra', '15'],
+          ['18/05/23', 'Aire Libre', 'Trofeo Gimnastica', 'Pontevedra', '29'],
+          ['20/05/23', 'Aire Libre', 'Provincial xogade Infantil', 'Pontevedra', '2'],
+          ['21/05/23', 'Aire Libre', 'II Xornada Series Municipais', 'Vigo', '15'],
+          ['27/05/23', 'Aire Libre', 'CTO de Galicia Sub 18', 'Coruña', '2'],
+          ['28/05/23', 'Aire Libre', 'CTO de Galicia Sub 16', 'Coruña', '4'],
+          ['31/05/23', 'Aire Libre', 'Trofeo Cidade de Pontevedra', 'Pontevedra', '25'],
+          ['01/06/23', 'Aire Libre', 'Trofeo AVA - Eugenio Torres', 'Vigo', '14'],
+          ['10/06/23', 'Aire Libre', 'Xogade Provincial Benxamín', 'Pontevedra', '8'],
+          ['10/06/23', 'Aire Libre', 'III Trofeo Mariano Castiñeiras', 'Lugo', '2'],
+          ['17/06/23', 'Aire Libre', 'CTO Absoluto e Sub 23', 'Santiago', '7'],
+          ['18/06/23', 'Aire Libre', 'CTO Sub 14', 'O Barco', '2'],
+          ['21/06/23', 'Aire Libre', 'Memorial Celso Mariño', 'Pontevedra', '17'],
+          ['23/06/23', 'Aire Libre', 'XV Trofeo Alfonso Posada', 'Vigo', '1'],
+          ['25/06/23', 'Aire Libre', 'CTO sub 10 e sub 12', 'Pereiro', '6'],
+          ['02/07/23', 'Aire Libre', 'I Control Atletismo Barbanza', 'A Pobra', '13'],
+          ['07/07/23', 'Aire Libre', 'Trofeo Peregrina', 'Pontevedra', '17'],
+          ['08/07/23', 'Aire Libre', 'CTO de Galicia sub 20', 'Santiago', '4'],
+          ['12/07/23', 'Aire Libre', 'VIII Festa do Atletismo', 'Pontevedra', '29'],
+          ['04/11/23', 'Aire Libre', 'III Xornada Series Municipais', 'Vigo', '10'],
+          ['12/11/23', 'Aire Libre', 'IV Xornada series Municipais', 'Vigo', '13'],
+          ['12/11/23', 'Aire Libre', 'X Milla Solidaria Anedia', 'Pontevedra', '18'],
+          ['17/12/23', 'Aire Libre', 'VII Trofeo Solidario Celta', 'Vigo', '21'],
+          ['28/12/23', 'Aire Libre', 'I Trofeo José Luis Torrado Festa HQR', 'Pontevedra', '24'],
+          ['05/03/23', 'Populares', 'II Carreira pola Igualdade', 'Naron', '1'],
+          ['29/09/23', 'Populares', 'XXIV Milla Urbana San Miguel', 'Marin', '31'],
+          ['25/06/23', 'España', 'CTO de España sub 16 (A.L.)', 'La Nucia', '1'],
+          ['26/03/23', 'España', 'CTO de España (P.C.)', 'Ourense', '1']
+        ]
+      }
+    };
+
+    let currentSeason = 2025;
+    let currentMedal = 'all';
+    let currentCategory = 'all';
+
+    function selectSeason(year) {
+      currentSeason = year;
+      document.querySelectorAll('.season-btn').forEach(btn => {
+        const active = Number(btn.dataset.season) === year;
+        btn.className = active
+          ? 'season-btn px-4 py-2 rounded-xl text-xs font-black uppercase bg-pink-600 text-white transition-all'
+          : 'season-btn px-4 py-2 rounded-xl text-xs font-black uppercase text-slate-300 hover:text-white transition-all';
+      });
+      renderMedals();
+      renderCompetitions();
+    }
+
+    function selectMedal(type) {
+      currentMedal = type;
+      document.querySelectorAll('.medal-btn').forEach(btn => {
+        const active = btn.dataset.medal === type;
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-pink-400', active);
+      });
+      renderMedals();
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'cat-btn px-3 py-1.5 rounded-full font-bold bg-pink-600 text-white'
+          : 'cat-btn px-3 py-1.5 rounded-full font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-pink-500/50';
+      });
+      renderCompetitions();
+    }
+
+    function renderMedals() {
+      const data = MEMORIAS_DATA[currentSeason];
+      const oros = data.medals.filter(m => m.type === 'oro');
+      const platas = data.medals.filter(m => m.type === 'plata');
+      const bronces = data.medals.filter(m => m.type === 'bronce');
+
+      document.getElementById('medal-count-all').textContent = data.medals.length;
+      document.getElementById('medal-count-oro').textContent = oros.length;
+      document.getElementById('medal-count-plata').textContent = platas.length;
+      document.getElementById('medal-count-bronce').textContent = bronces.length;
+      document.getElementById('season-summary-badge').textContent = `${data.probas} probas • ${currentSeason}`;
+
+      const filtered = currentMedal === 'all' ? data.medals : data.medals.filter(m => m.type === currentMedal);
+      const titles = {
+        all: `Medalleiro ${currentSeason} (${filtered.length} medallas)`,
+        oro: `🥇 Oros ${currentSeason} (${filtered.length})`,
+        plata: `🥈 Pratas ${currentSeason} (${filtered.length})`,
+        bronce: `🥉 Bronces ${currentSeason} (${filtered.length})`
+      };
+      document.getElementById('medal-panel-title').innerHTML = `<i data-lucide="trophy" class="w-5 h-5 text-pink-400"></i> ${titles[currentMedal]}`;
+
+      const styles = {
+        oro: { icon: '🥇', card: 'border-amber-500/50 bg-amber-500/10', badge: 'text-amber-300 bg-amber-500/20' },
+        plata: { icon: '🥈', card: 'border-slate-300/40 bg-slate-300/10', badge: 'text-slate-100 bg-slate-400/20' },
+        bronce: { icon: '🥉', card: 'border-orange-500/40 bg-orange-500/10', badge: 'text-orange-300 bg-orange-500/20' }
+      };
+
+      document.getElementById('medal-cards-grid').innerHTML = filtered.map(m => {
+        const st = styles[m.type];
+        return `
+          <div class="rounded-2xl border ${st.card} p-4 flex items-start gap-3">
+            <div class="text-2xl leading-none">${st.icon}</div>
+            <div class="min-w-0 flex-1">
+              <div class="font-black text-white text-sm truncate">${m.atleta}</div>
+              <div class="text-xs text-slate-200 mt-0.5">${m.proba}</div>
+              <span class="inline-block mt-2 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${st.badge}">${m.cto}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderCompetitions() {
+      const data = MEMORIAS_DATA[currentSeason];
+      const q = (document.getElementById('comp-search').value || '').toLowerCase().trim();
+      const rows = data.competitions.filter(([fecha, cat, proba, loc]) => {
+        const matchCat = currentCategory === 'all' || cat === currentCategory;
+        const matchQ = !q || `${fecha} ${cat} ${proba} ${loc}`.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById('comp-count').textContent = rows.length;
+      document.getElementById('comp-table-body').innerHTML = rows.map(([fecha, cat, proba, loc, part]) => `
+        <tr class="hover:bg-slate-800/60">
+          <td class="py-2.5 px-4 whitespace-nowrap text-slate-400 font-mono text-xs">${fecha}</td>
+          <td class="py-2.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-500/15 text-pink-300 border border-pink-500/30">${cat}</span></td>
+          <td class="py-2.5 px-4 font-semibold text-white">${proba}</td>
+          <td class="py-2.5 px-4 text-slate-300">${loc}</td>
+          <td class="py-2.5 px-4 text-right font-bold text-pink-300">${part}</td>
+        </tr>
+      `).join('');
+    }
+
     function showTab(tabId) {
       document.querySelectorAll('.tab-content').forEach(c => { c.classList.remove('active'); c.style.display = 'none'; });
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -1304,6 +1417,7 @@
 
     document.addEventListener("DOMContentLoaded", function() {
       if (window.lucide) lucide.createIcons();
+      selectSeason(2025);
       showTab('inicio');
     });
   </script>
